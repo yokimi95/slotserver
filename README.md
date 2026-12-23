@@ -63,7 +63,7 @@ Slotopol: 2 games
 
 ## Local player and admin panels
 
-Run `./task/run-panels.sh`, then open [admin setup](http://127.0.0.1:3000/admin) and [the player lobby](http://127.0.0.1:3000/). See [the local setup guide](docs/panels.md) for the demo credit workflow and storage details. The panels load the registered game catalog directly from the Go engine, alongside six PixelBay originals. They use a separate database for demo accounts and credits.
+Run `./task/run-panels.sh`, then open [admin setup](http://127.0.0.1:3000/admin) and [the player lobby](http://127.0.0.1:3000/). See [the local setup guide](docs/panels.md) for the demo credit workflow and storage details. The panels load the registered game catalog directly from the Go engine, alongside six PixelBay originals. They use a separate database for demo accounts and credits. See the [PixelBay development handoff](docs/pixelbay-development.md) for the code map and testing checklist.
 
 ## How to build from sources
 
