@@ -61,6 +61,10 @@ Slotopol: 2 games
 * '[Vikings Fun](https://www.slotsmate.com/software/ct-interactive/vikings-fun)' CT Interactive 5x3 videoslot, some symbols become wilds on free games
 * '[Ultra Sevens](https://www.slotsmate.com/software/novomatic/ultra-sevens)' Novomatic 5x4 videoslot with 3 jackpots
 
+## Local player and admin panels
+
+Run `./task/run-panels.sh`, then open [admin setup](http://127.0.0.1:3000/admin) and [the player lobby](http://127.0.0.1:3000/). See [the local setup guide](docs/panels.md) for the demo credit workflow and storage details. The panels load the registered game catalog directly from the Go engine, alongside six PixelBay originals. They use a separate database for demo accounts and credits.
+
 ## How to build from sources
 
 *Note: you can download the compiled binaries for Windows at [release](https://github.com/slotopol/server/releases/latest) section, or build docker image by [dockerfile](https://github.com/slotopol/server/blob/main/Dockerfile), or use compiled image from [docker hub](https://hub.docker.com/r/schwarzlichtbezirk/slotopol): `docker pull schwarzlichtbezirk/slotopol` and start image [as it described](docs/docker-config.md).*

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 660" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#070f2a"/><stop offset=".38" stop-color="#286592"/><stop offset=".58" stop-color="#fe9681"/><stop offset=".64" stop-color="#ffe08a"/><stop offset=".65" stop-color="#217f9f"/><stop offset="1" stop-color="#010e1b"/></linearGradient>
+<linearGradient id="tower"><stop stop-color="#2b1c3d"/><stop offset=".65" stop-color="#cc937d"/><stop offset="1" stop-color="#fff1ad"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#fffbd7"/><stop offset="1" stop-color="#ffc73f" stop-opacity="0"/></radialGradient>
+<g id="wave">
+<path d="M0 65 Q80 82 160 30Q241 -24 286 31 Q213 14 238 72 Q280 134 410 69V210H0Z" fill="#07395c"/>
+<path d="M0 65Q80 82 160 30Q241 -24 286 31Q230 2 172 52L194 25Q95 97 0 65" fill="#acfcff"/>
+<path d="M20 100Q138 93 202 42Q165 91 285 112Q196 108 182 84L150 102 165 82Q80 113 20 100" fill="#14738c"/>
+</g>
+</defs>
+<path fill="url(#sky)" d="M0 0H900V660H0Z"/>
+<path d="M0 0H900V187Q834 170 801 125Q720 139 678 84Q601 122 478 77Q370 104 311 85Q250 150 159 115Q109 167 0 153Z" fill="#0b1936"/>
+<path d="M900 189Q826 185 786 143Q692 141 662 99Q761 130 819 109Q861 159 900 140 M0 162Q131 155 163 104Q197 132 259 126Q204 149 173 139Q99 184 0 162" fill="#355582"/>
+<path d="M0 430 0 342 65 389 116 363 172 397 238 381 335 430 M640 429 745 332 765 358 838 299 900 349V432" fill="#513456"/>
+<path d="M705 426 823 371 869 384 900 343V430 M0 494V391L62 351 133 369 150 422 198 465Z" fill="#101b33"/>
+<g transform="translate(95 236)">
+<path d="M-20 130 -10 0 H10 L20 130" fill="url(#tower)"/>
+<path d="M-16 80 15 61 17 87 -18 108 M-12 25 10 9 13 34 -14 51" fill="#962e36"/>
+<path d="M-19 0H19V-6H14V-29H22L0 -47 -22 -29H-14V-6H-19Z" fill="#17223a"/>
+<path d="M0 -17 299 -96V49Z" fill="#ffdf82" opacity=".32"/>
+<circle cy="-17" r="76" fill="url(#glow)"/>
+<path d="M-11 -26H11V-9H-11Z" fill="#fffddd"/>
+</g>
+<path d="M814 83 746 204 792 187 725 303 767 282 733 391 810 250 761 277 838 152 786 174Z" fill="#a7f8ff"/>
+<path d="M786 176 840 210 829 231 879 278 839 229 848 210Z" fill="#a7f8ff"/>
+<g fill="#1a1d32"><path d="M18 280Q33 275 44 284Q56 269 70 274Q56 275 45 291Q33 280 18 280 M120 176Q128 173 140 180Q153 166 166 169Q150 173 141 186Z"/></g>
+<use href="#wave" transform="translate(908 433) scale(-1 1)"/><use href="#wave" transform="translate(-84 462)"/>
+<use href="#wave" transform="translate(706 516)"/><use href="#wave" transform="translate(290 552) scale(-1 1)"/>
+</svg>

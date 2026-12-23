@@ -15,6 +15,19 @@ import (
 
 // Returns full list of all available algorithms.
 func ApiGameAlgs(c *gin.Context) {
+	// Browsers usually offer HTML, then XML, then */*. Prefer JSON for a
+	// navigation. An explicit XML request needs a single document element.
+	c.Header("Vary", "Accept")
+	switch c.NegotiateFormat(append([]string{"text/html"}, Offered...)...) {
+	case "text/html":
+		c.SetAccepted("application/json")
+	case "application/xml":
+		RetOk(c, struct {
+			XMLName xml.Name        `xml:"algorithms"`
+			List    []*game.AlgInfo `xml:"algorithm"`
+		}{List: game.AlgList})
+		return
+	}
 	RetOk(c, game.AlgList)
 }
 

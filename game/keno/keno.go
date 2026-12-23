@@ -166,6 +166,9 @@ func (g *Keno80) GetBet() float64 {
 	return g.Bet
 }
 
+// Cells returns a snapshot of the selections and drawn numbers.
+func (g *Keno80) Cells() Grid { return g.Grid }
+
 func (g *Keno80) SetBet(bet float64) error {
 	if bet <= 0 {
 		return ErrBadParam
