@@ -1,0 +1,1322 @@
+.cover.emberCover {
+  background:
+    linear-gradient(transparent 46%, #26062d9c 90%),
+    url(/ember-palace.webp) left center/cover;
+  display: grid;
+  place-items: end center;
+  container-type: inline-size;
+}
+.emberCover span,
+.machine.ember h1,
+.skyAward strong {
+  font:
+    900 16cqw/0.88 Georgia,
+    serif;
+  letter-spacing: -0.045em;
+  text-align: center;
+  text-transform: uppercase;
+  color: #fff3b0;
+  text-shadow:
+    0 2px #e9892b,
+    0 4px #8e3120,
+    0 6px #4e1424,
+    0 5px 12px #260427;
+  -webkit-text-stroke: 0.6px #bc5b26;
+}
+.emberCover span {
+  padding-bottom: 11%;
+}
+
+main:has(.machine.ember) {
+  width: 100%;
+  padding: 7px 0 10px;
+  margin: 0 auto;
+  isolation: isolate;
+  position: relative;
+  background:
+    linear-gradient(#09051660, #12071a0a 35%, #08041660),
+    url(/ember-palace.webp) center/100% 100% no-repeat,
+    #0d0920;
+}
+main:has(.ember) > .row {
+  max-width: 700px;
+  margin: auto;
+  justify-content: center;
+  gap: 5px;
+}
+main:has(.ember) > .row button {
+  font-size: 13px;
+  min-height: 32px;
+  padding: 0 11px;
+  border-radius: 20px;
+  color: #ffeabc;
+  background: linear-gradient(180deg, #311b37f5, #0e071bee);
+  border: 1px solid #af7539;
+  box-shadow:
+    inset 0 1px #ffeba637,
+    0 2px 5px #110514b3;
+}
+main:has(.ember) > .row button:hover {
+  color: white;
+  border-color: #ffdf74;
+}
+.machine.ember {
+  --gold: linear-gradient(
+    113deg,
+    #ffeca0,
+    #b86e1d 8%,
+    #fff7ae 17%,
+    #ebad3d 30%,
+    #804113 44%,
+    #ffca55 53%,
+    #fff7b7 69%,
+    #c57622 82%,
+    #ffeda0
+  );
+  --foil: linear-gradient(
+    #ffe796 2%,
+    #fffadc 21%,
+    #ffcc4b 46%,
+    #c76a10 55%,
+    #ffdf77 77%,
+    #ffffd9
+  );
+  container-type: inline-size;
+  width: min(97%, clamp(348px, 51.5vh, 510px));
+  margin: 10px auto 2px;
+  padding: 8px 10px;
+  border: 4px solid transparent;
+  border-radius: 28px;
+  background:
+    linear-gradient(#250834 0%, #31102e 38%, #100522 87%, #300d21) padding-box,
+    var(--gold) border-box;
+  box-shadow:
+    0 0 0 2px #572609,
+    0 0 0 3px #fed186,
+    0 12px 45px 13px #090313ed,
+    inset 0 0 0 2px #6e280c,
+    inset 0 0 0 3px #ffcf66,
+    inset 0 0 22px #050319;
+  color: white;
+}
+.machine.ember:before {
+  inset: 3px;
+  border-radius: 21px;
+  background:
+    linear-gradient(
+      #19051ee8 0%,
+      #20062b0a 15%,
+      #390e2944 29%,
+      #170720f7 53%,
+      #0f0421 80%,
+      #2b0920
+    ),
+    url(/ember-palace.webp) 53% top/auto 54% no-repeat;
+}
+.machine.ember .machineArt,
+.machine.ember .eyebrow {
+  display: none;
+}
+.machine.ember h1,
+.promise b:not(.ascent b) {
+  color: transparent;
+  background: var(--foil);
+  background-clip: text;
+  -webkit-text-stroke: 0.11cqw #ffe596;
+  text-shadow: none;
+  filter: drop-shadow(0 2px #813408) drop-shadow(0 2px #400b10)
+    drop-shadow(0 2px 4px #140421);
+}
+.machine.ember h1 {
+  font-size: 7.1cqw;
+  letter-spacing: 0.025em;
+  margin: 1px auto 5px;
+  line-height: 1.2;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5cqw;
+}
+.machine.ember h1:before,
+.machine.ember h1:after {
+  content: "";
+  width: 13cqw;
+  height: 2.7cqw;
+  background: var(--gold);
+  clip-path: polygon(
+    0 5%,
+    70% 30%,
+    83% 0,
+    100% 50%,
+    83% 100%,
+    70% 70%,
+    30% 90%,
+    67% 51%
+  );
+}
+.machine.ember h1:after {
+  transform: scaleX(-1);
+}
+@media (max-width: 850px) {
+  main:has(.machine.ember) {
+    background-size: cover;
+  }
+}
+
+.emberCanopy {
+  height: 50cqw;
+  transition: height 0.65s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+.inFestival .emberCanopy {
+  height: 0;
+}
+.beacon {
+  position: absolute;
+  left: 2%;
+  top: 0;
+  width: 46%;
+  animation: sway 6s ease-in-out infinite alternate;
+  filter: drop-shadow(0 5px 10px #ffad2e);
+}
+.beacon .silk {
+  width: 100%;
+}
+@keyframes sway {
+  from {
+    transform: translate(0, 0) rotate(-3deg);
+  }
+  to {
+    transform: translate(4%, 6%) rotate(4deg);
+  }
+}
+
+.promise {
+  position: absolute;
+  top: 5%;
+  right: 3%;
+  width: 52%;
+  font: bold 3.75cqw Georgia;
+  color: #fff6c9;
+  letter-spacing: 0.1em;
+  text-shadow: 0 2px 4px #270714;
+}
+.promise b {
+  display: block;
+  font: 900 7cqw/1 Georgia;
+  letter-spacing: -0.045em;
+}
+.promise .spinCount {
+  color: transparent;
+  background: var(--foil);
+  background-clip: text;
+  display: block;
+  font: 900 24cqw/0.99 Georgia;
+  letter-spacing: -0.08em;
+  padding-right: 0.065em;
+}
+.promise:after {
+  content: "✦";
+  font-size: 3cqw;
+  display: block;
+  color: #ffda80;
+  margin: 1.4cqw auto;
+  width: 70%;
+  background: linear-gradient(
+      90deg,
+      transparent,
+      #f6c579 36%,
+      transparent 40% 60%,
+      #f6c579 64%,
+      transparent
+    )
+    center / 100% 1px no-repeat;
+}
+
+.festival {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.festival span {
+  position: absolute;
+  top: 100%;
+  aspect-ratio: 1;
+  animation: floatUp linear infinite;
+  filter: drop-shadow(0 0 9px #ffc634);
+}
+.festival .silk {
+  width: 100%;
+}
+@keyframes floatUp {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  12% {
+    opacity: 0.96;
+  }
+  60% {
+    transform: translate(25px, -440px) rotate(9deg);
+  }
+  100% {
+    opacity: 0.25;
+    transform: translate(-14px, -920px) rotate(-10deg);
+  }
+}
+
+.emberPots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px;
+  width: 100%;
+  margin: auto;
+}
+.pot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5cqw;
+  position: relative;
+  height: 12.6cqw;
+  background-image: url(/ember-friezes.webp);
+  background-size: 200% 357%;
+  padding: 0 0 1.6cqw;
+  filter: drop-shadow(0 3px 3px #180208);
+  color: #fff9d8;
+}
+.pot.p4 {
+  background-position: 0 26.8%;
+}
+.pot.p3 {
+  background-position: 100% 26.8%;
+}
+.pot.p2 {
+  background-position: 0 73.3%;
+}
+.pot.p1 {
+  background-position: 100% 73.3%;
+}
+.pot span {
+  letter-spacing: 0.01em;
+  font: 900 3.25cqw Georgia;
+  text-transform: uppercase;
+  color: #ffe797;
+  text-shadow:
+    0 1px #561103,
+    0 0 5px #d66817;
+}
+.pot strong {
+  font: 800 4.2cqw/1 Outfit;
+  text-shadow: 0 2px 2px #190318;
+  color: white;
+}
+.pot:has(strong.longValue) {
+  gap: 0.9cqw;
+}
+.pot strong.longValue {
+  font-size: 3.4cqw;
+}
+.pot small {
+  position: absolute;
+  bottom: 15%;
+  display: flex;
+  gap: 1cqw;
+}
+.pot small i {
+  width: 2.55cqw;
+  height: 2.55cqw;
+  border-radius: 19%;
+  background: radial-gradient(at 38% 24%, #856a78, #140420 58%);
+  border: 1px solid #eab566;
+  box-shadow: 0 1px 2px #16061b;
+}
+.pot small .filled {
+  background: linear-gradient(
+    135deg,
+    #fff 8%,
+    #ffe877 33%,
+    #ffa40b 63%,
+    #fff6aa
+  );
+  box-shadow: 0 0 10px 2px #ffdb5d;
+}
+.pot.reached {
+  filter: brightness(1.25) drop-shadow(0 0 9px #ffca25);
+  transform: scale(1.05);
+  z-index: 1;
+}
+
+.emberStatus {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #43122bf0 13% 87%,
+    transparent
+  );
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff4bb;
+  margin: 7px auto;
+  width: min(100%, 595px);
+  padding: 5px 0;
+  text-shadow: 0 1px 3px #120527;
+}
+.ember #board {
+  width: 100%;
+  height: 51cqw;
+  transition: height 0.65s ease-in-out;
+  margin: auto;
+  position: relative;
+  container-type: inline-size;
+}
+.ember.turbo :is(.emberCanopy, #board) {
+  transition-duration: 0.2s;
+}
+.inFestival #board {
+  height: 101cqw;
+}
+.inFestival[data-rows="4"] #board {
+  height: 68cqw;
+}
+.inFestival[data-rows="5"] #board {
+  height: 85cqw;
+}
+.festivalCount,
+.inFestival .promise {
+  display: none;
+}
+.inFestival .festivalCount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2cqw;
+  height: 100%;
+  position: absolute;
+  right: 4%;
+  width: 50%;
+  font:
+    700 4.2cqw Georgia,
+    serif;
+  color: #ffeca1;
+  text-shadow: 0 2px 4px #320b28;
+  text-transform: uppercase;
+}
+.festivalCount b {
+  font-size: 10cqw;
+  color: #ffdb64;
+  text-shadow:
+    0 2px #882500,
+    0 4px 4px #280918;
+}
+@media (min-width: 901px) {
+  .inFestival[data-rows="4"] .emberCanopy {
+    height: 33cqw;
+  }
+  .inFestival[data-rows="5"] .emberCanopy {
+    height: 16cqw;
+  }
+  .inFestival .beacon {
+    height: 90%;
+    width: auto;
+    aspect-ratio: 1;
+    left: 14%;
+  }
+  .inFestival[data-rows="5"] .beacon {
+    left: 23%;
+  }
+}
+.inFestival[data-rows="4"] .festivalCount,
+.inFestival:has(.emberCanopy .festivalHost) .festivalCount {
+  flex-direction: column;
+  gap: 0;
+}
+.inFestival[data-rows="4"] .festivalCount b,
+.inFestival:has(.emberCanopy .festivalHost) .festivalCount b {
+  font-size: 16cqw;
+}
+.ember #board .embGrid {
+  height: 100%;
+  aspect-ratio: auto;
+}
+.embGrid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 2px;
+  padding: 5px;
+  aspect-ratio: 5 / calc(var(--rows) * 0.9);
+  background: linear-gradient(
+    130deg,
+    #8b3916,
+    #ffe780,
+    #ffcc4b,
+    #faa638,
+    #fff099,
+    #843e0e
+  );
+  border: 2px solid #742a0f;
+  outline: 1px solid #ffd86c;
+  border-radius: 14px;
+  box-shadow:
+    0 5px #671b19,
+    0 8px 14px #1a052d88,
+    inset 0 0 0 1px #ffeb93;
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.embColumn {
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, #08031a66, transparent 22% 78%, #08031a66),
+    linear-gradient(#070518, #231039 50%, #070518);
+  height: 100%;
+  min-height: 0;
+}
+.embColumn:first-child {
+  border-radius: 8px 0 0 8px;
+}
+.embColumn:last-child {
+  border-radius: 0 8px 8px 0;
+}
+.embCell {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: calc(100% / var(--rows));
+  min-height: 0;
+  background: radial-gradient(#b461cb29, transparent 75%);
+  border-bottom: 1px solid #ffcf9220;
+}
+.ribbon {
+  height: 400%;
+}
+
+.ribbon > div {
+  height: 25%;
+  position: relative;
+  overflow: hidden;
+}
+.ribbon > div:nth-child(2) {
+  height: 50%;
+}
+.ribbon > div:nth-child(2) .embCell {
+  height: calc(50% / var(--rows));
+}
+.embCell > .silk {
+  width: 76%;
+}
+.wildStrip {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  background:
+    linear-gradient(90deg, #51031388, transparent 20% 80%, #51031388),
+    repeating-conic-gradient(
+      from 0deg at 50% 40%,
+      #ffe26a21 0deg 4deg,
+      transparent 5deg 11deg
+    ),
+    radial-gradient(
+      ellipse at 50% 34%,
+      #ffeb76,
+      #bf2914 31%,
+      #6b0b29 68%,
+      #31061b
+    );
+  border-inline: 2px solid #ffdd74;
+  box-shadow: inset 0 0 12px #ffcf42;
+  overflow: hidden;
+  position: relative;
+}
+.wildStrip .s10 {
+  width: 95%;
+}
+.wildStrip .s9 {
+  margin-top: -22%;
+  width: 100%;
+}
+.wildStrip strong {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font: bold 6.5cqw Georgia;
+  color: #ffebab;
+  line-height: 1;
+  text-shadow:
+    0 2px #a53b16,
+    0 2px 6px #3e0606;
+}
+.embGrid[style="--rows:3"] .wildStrip strong {
+  display: none;
+}
+
+/* One atlas keeps each back identical, including the credit prizes. */
+.medal {
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  width: 84%;
+  aspect-ratio: 1;
+  text-align: center;
+  color: #fff6bf;
+  font: 900 2.85cqw/1 Georgia;
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  text-shadow:
+    0 1px 1px #390815,
+    0 2px 3px #110015;
+  filter: drop-shadow(0 0 4px var(--aura, #dba5ff));
+}
+.medal:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url(/ember-jewels.webp) var(--face, 0% 0%) / 300% 200% no-repeat;
+  clip-path: circle(46% at 50% 47.6%);
+  transform: translateY(2.4%) scale(1.08);
+}
+.medal.p0 {
+  --face: 50% 0%;
+  --aura: #ff9715;
+  font: 800 3.65cqw/1 Outfit;
+  color: #fff8d1;
+  letter-spacing: -0.045em;
+}
+.medal.p0.compactFace {
+  font-size: 2.95cqw;
+}
+.medal.p1 {
+  --face: 100% 0%;
+  --aura: #32ffac;
+}
+.medal.p2 {
+  --face: 0% 100%;
+  --aura: #58a0ff;
+}
+.medal.p3 {
+  --face: 50% 100%;
+  --aura: #cf70ff;
+}
+.medal.p4 {
+  --face: 100% 100%;
+  --aura: #ff3727;
+}
+.medal.p5 {
+  --face: 50% 100%;
+  --aura: #4efeff;
+}
+.medal.p5:before {
+  filter: hue-rotate(-22deg) brightness(1.24);
+}
+.medal:is(.p6, .p7, .p8) {
+  --face: 0% 100%;
+  --aura: #ffb6f8;
+}
+.medal:is(.p6, .p7, .p8):before {
+  filter: hue-rotate(105deg);
+}
+.medal:is(.p5, .p6, .p7, .p8) {
+  white-space: pre-line;
+  text-align: center;
+  font-size: 3.05cqw;
+  line-height: 1.02;
+  padding-inline: 9%;
+}
+.medal.sealed {
+  --aura: #eb81ff;
+}
+.medal:after,
+.pot:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+      110deg,
+      transparent 42%,
+      #fff8bd42 46%,
+      #fffff7ed 50%,
+      #fff6b833 55%,
+      transparent 59%
+    )
+    115% 0/320% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: goldSweep 2.4s ease-in-out infinite;
+  border-radius: 50%;
+}
+.pot:after {
+  border-radius: 40%;
+  animation-duration: 6s;
+}
+.pot:nth-child(even):after {
+  animation-delay: -3s;
+}
+.medal.sealed:after {
+  animation-duration: 1.36s;
+}
+.emberSpark {
+  position: absolute;
+  z-index: 10;
+  pointer-events: none;
+  width: 4.6cqw;
+  height: 4.6cqw;
+  margin: -2.3cqw;
+  background: radial-gradient(white 22%, #ffefae 50%, #ffca5177);
+  clip-path: polygon(
+    50% 0,
+    60% 37%,
+    100% 50%,
+    60% 61%,
+    50% 100%,
+    39% 61%,
+    0 50%,
+    39% 38%
+  );
+}
+@keyframes goldSweep {
+  0% {
+    background-position: 115% 0;
+  }
+  54%,
+  100% {
+    background-position: -15% 0;
+  }
+}
+
+.drifter .medal,
+.drifter .silk {
+  width: 100%;
+}
+.embCell:last-child {
+  border: none;
+}
+.rank {
+  font:
+    900 13.5cqw/1 Georgia,
+    serif;
+  filter: drop-shadow(0 3px 0 #650b27) drop-shadow(0 4px 3px #0a0417);
+  -webkit-text-stroke: 0.29cqw #ffc467;
+  background: linear-gradient(#fff 5%, var(--gem) 41%, #4c0b69 68%, var(--gem));
+  background-clip: text;
+  color: transparent;
+}
+.r1 {
+  --gem: #17ebe7;
+}
+.r2 {
+  --gem: #f07fff;
+}
+.r3 {
+  --gem: #67a5ff;
+}
+.r4 {
+  --gem: #ff4154;
+}
+.silk {
+  display: block;
+  width: 90%;
+  aspect-ratio: 1;
+  background: url(/ember-icons.webp) no-repeat;
+  background-size: 307% 311%;
+  filter: drop-shadow(0 3px 2px #11042199);
+}
+.s5 {
+  background-position: 0% 0%;
+}
+.s6 {
+  background-position: 49% 0%;
+}
+.s7 {
+  background: url(/ember-pyramid.webp) center / contain no-repeat;
+}
+.s8 {
+  background-position: 0% 47.4%;
+}
+.s9 {
+  background-position: 49.8% 47.4%;
+}
+.s10 {
+  background-position: 99% 47.4%;
+}
+.s11 {
+  background-position: 0 95.5%;
+}
+.s12 {
+  background-position: 49% 95.5%;
+}
+.s13 {
+  background-position: 99% 95.5%;
+}
+.s10,
+.s11 {
+  filter: drop-shadow(0 0 6px #ffab30af);
+}
+.embGrid.vault {
+  aspect-ratio: 5/4;
+}
+.vault .embCell {
+  height: 20%;
+  background: radial-gradient(#16598780, #0d132c98);
+  border-bottom: 1px solid #ffd47155;
+}
+.vault .s10 {
+  width: 74%;
+}
+.socket {
+  color: #f5cf8d89;
+  font-size: 5cqw;
+}
+.bag {
+  position: absolute;
+  top: 39%;
+  transform: translateY(-50%);
+  font-size: 3.3cqw;
+  color: #fff5c6;
+  text-shadow:
+    0 2px 3px #3a0311,
+    1px 0 2px #2b0202,
+    -1px 0 2px #490101;
+}
+.litLine {
+  box-shadow:
+    inset 0 0 0 2px #ffe583,
+    inset 0 0 24px #fea223b0;
+  background-color: #ad4017aa;
+}
+.settled .litLine > * {
+  animation: gleam 0.51s ease-out 2;
+}
+@keyframes gleam {
+  50% {
+    transform: scale(1.09);
+    filter: brightness(1.55) drop-shadow(0 0 10px orange);
+  }
+}
+.skyAward {
+  position: absolute;
+  pointer-events: none;
+  inset: 0;
+  background: radial-gradient(#8b274eea, #180824dd);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+}
+.skyAward strong {
+  font-size: 9cqw;
+  line-height: 1;
+}
+.skyAward > .silk {
+  width: 30%;
+}
+.skyAward > span {
+  font-size: 4.6cqw;
+  color: #ffefbc;
+  font-weight: 700;
+}
+.skyAward span:has(.silk) {
+  position: absolute;
+  width: 9%;
+  z-index: -1;
+}
+
+.ember .scatterBar {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  margin: 8px auto 2px;
+  background: none;
+  border: none;
+  width: 100%;
+  padding: 2px;
+  gap: 3px;
+}
+.ember .scatterBar small {
+  font-size: 2.55cqw;
+}
+.ember .scatterBar button {
+  font-size: 2.95cqw;
+  min-height: 30px;
+  padding: 0 6px;
+}
+.ember .scatterBar:has(.endPreview) > div {
+  display: none;
+}
+.ember #stars {
+  font-size: 3.6cqw;
+  letter-spacing: 0.1em;
+}
+.ember #result {
+  min-height: 25px;
+  margin: 2px 0 4px;
+  text-shadow: 0 2px 4px black;
+  font-size: 3.35cqw;
+  color: #ffecb1;
+}
+.ember #result .link {
+  margin: 0 0 0 4px;
+}
+.ember .playTools {
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  background: linear-gradient(#3b1629, #1c081b 43%, #0b0616 55%, #21081e)
+    padding-box;
+  box-shadow:
+    inset 0 0 0 2px #200312,
+    inset 0 0 0 3px #905729,
+    0 3px 8px #120319;
+  border: 1px solid #c98b41;
+  border-radius: 13px;
+  padding: 5px;
+  gap: 4px;
+}
+.ember .playTools > div {
+  width: 33%;
+  min-width: 0;
+}
+.ember .playTools small {
+  color: #ffdb97;
+  font-size: 2.8cqw;
+  margin: 0;
+}
+.ember .playTools strong {
+  font-size: 3.8cqw;
+  line-height: 29px;
+}
+.ember .stake {
+  gap: 1px;
+}
+.ember .stake button {
+  min-height: 26px;
+  min-width: 24px;
+  width: 6cqw;
+  height: 7cqw;
+  padding: 0;
+}
+.ember .spin {
+  min-width: 0;
+  width: 28%;
+  order: 0;
+  padding: 0;
+  min-height: 12cqw;
+  gap: 3px;
+  font-size: 4cqw;
+  background: linear-gradient(#fff395, #ffb62f 57%, #ec7312);
+  color: #501727;
+  border: 2px solid #ffe8a5;
+  box-shadow:
+    inset 0 0 0 2px #ec8e18,
+    0 3px #b1390d;
+  border-radius: 40px;
+}
+.emberGuide {
+  display: grid;
+  grid-template-columns: 66px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.emberPay {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 6px;
+  margin: 14px auto;
+}
+.emberPay .silk {
+  width: 40px;
+}
+.emberPay .rank {
+  font-size: 30px;
+  -webkit-text-stroke: 1px gold;
+}
+.emberPaths {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.emberPaths svg {
+  background: #311739;
+  stroke: gold;
+  fill: none;
+  stroke-width: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .medal:after,
+  .pot:after,
+  .beacon,
+  .festival span,
+  .settled .litLine > * {
+    animation: none;
+  }
+}
+.skyLines {
+  position: absolute;
+  inset: 7px;
+  width: calc(100% - 14px);
+  height: calc(100% - 14px);
+  pointer-events: none;
+  stroke: #fff9ac;
+  stroke-width: 0.65;
+  fill: none;
+  filter: drop-shadow(0 0 3px #ff8b21);
+  stroke-dasharray: 1;
+  animation: lineShow 0.75s ease-out forwards;
+}
+@keyframes lineShow {
+  from {
+    stroke-dashoffset: 1;
+  }
+  65% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+.drifter {
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+}
+.previewing .emberStatus:before {
+  content: "PREVIEW  ·  ";
+  color: #87f6dd;
+}
+.ember.previewing .spin {
+  opacity: 0.55;
+}
+@media (max-width: 620px) {
+  main:has(.ember) > .row {
+    justify-content: center;
+    gap: 5px;
+  }
+  main:has(.ember) > .row button {
+    padding: 0 6px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  main:has(.ember) > .row button svg {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  main:has(.ember) > .row {
+    gap: 4px;
+  }
+  main:has(.ember) > .row button {
+    font-size: 11px;
+    min-height: 30px;
+    padding: 0 3px;
+  }
+  .emberStatus {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .emberCanopy,
+  .ember #board {
+    transition: none;
+  }
+}
+
+.ascent {
+  display: grid;
+  gap: 4px;
+}
+.promise .ascent b {
+  background: #240c27d9;
+  border: 1px solid #ddac61;
+  border-radius: 20px;
+  font: 700 5.5cqw Outfit;
+  text-shadow: none;
+  color: #dcc8a3;
+  -webkit-text-stroke: 0;
+}
+.promise .ascent b:after {
+  content: " SPINS";
+  font-size: 3.1cqw;
+}
+.promise .ascent .earned {
+  background: linear-gradient(#fff09d, #ffa429);
+  color: #6d2808;
+  box-shadow: 0 0 19px orange;
+}
+.ember.inFestival #result {
+  font-size: 4cqw;
+  font-weight: 700;
+}
+.ember.inFestival #result:has(button) {
+  font-size: 3.15cqw;
+}
+.ember.inFestival .scatterBar:has(#skipBonus) #stars {
+  font-size: 3cqw;
+}
+
+.ember .stake button {
+  background: radial-gradient(ellipse at 50% 0, #874922, #2b101c 75%);
+  color: #ffe38b;
+  border: 1px solid #d9a45a;
+  border-radius: 50%;
+  width: 6.6cqw;
+  height: 6.6cqw;
+}
+.ember .scatterBar button {
+  background: linear-gradient(#74234a, #4e1434 50%, #340b20 53%, #711633);
+  box-shadow: inset 0 0 0 1px #43120e;
+  border: 1px solid #ffc567;
+  border-radius: 18px;
+  color: #ffebaa;
+}
+.ember .spin {
+  color: #fff4a9;
+  font: bold 3.85cqw Georgia;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+  text-shadow: 0 2px 2px #4e0510;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#ff6351, #ba131c 39%, #800512 55%, #cb2610) padding-box,
+    var(--gold) border-box;
+  box-shadow:
+    0 2px #522608,
+    0 0 10px #fa982286,
+    inset 0 0 0 1px #47070c,
+    inset 0 2px 4px #ffb24d;
+}
+
+.ember .spin:has(use[href$="#plus"]) {
+  font: 600 3cqw Outfit;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.ember .spin .icon {
+  width: 4.4cqw;
+}
+.ember .spin:hover {
+  filter: brightness(1.15);
+}
+.ember #stars .lit {
+  color: #fff5b7;
+  text-shadow: 0 0 5px gold;
+}
+.ember .emberStatus {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #19061fe8 15% 85%,
+    transparent
+  );
+  color: #ffedbb;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  margin: 4px auto;
+  font-size: 3.3cqw;
+}
+.ember .emberStatus:before,
+.ember .emberStatus:after {
+  color: #ffce69;
+}
+.ember:not(.previewing) .emberStatus:before {
+  content: "✦  ";
+}
+.ember .emberStatus:after {
+  content: "  ✦";
+}
+.ember .embGrid {
+  background: linear-gradient(
+    120deg,
+    #b96911,
+    #fff3aa 14%,
+    #a76415 32%,
+    #fcd879 52%,
+    #915027 77%,
+    #ffeead
+  );
+  box-shadow:
+    inset 0 0 0 2px #efb03b,
+    inset 0 0 0 4px #6d360a,
+    0 3px 8px #000a;
+}
+.ember.inFestival .embGrid {
+  outline-color: #fff5a8;
+}
+
+/* The host shares the sky with the balloon. On narrow screens she moves
+   into the canopy to keep the reels and play controls unobstructed. */
+main:has(.machine.ember) {
+  overflow: clip;
+}
+.festivalHost {
+  pointer-events: none;
+  position: absolute;
+  width: min(calc(60vw - clamp(209px, 30.9vh, 306px)), 83vh);
+  left: calc(50% + clamp(174px, 25.75vh, 255px));
+  bottom: 0;
+  transform: translateX(-6%);
+  aspect-ratio: 1400/1560;
+  container-type: inline-size;
+  background: radial-gradient(closest-side, #ff932e60, transparent);
+}
+.festivalHost canvas {
+  width: 100%;
+  display: block;
+  mask-image: linear-gradient(black 90%, transparent 99%);
+}
+.palmLight {
+  position: absolute;
+  width: 24%;
+  aspect-ratio: 1;
+  transform-origin: 50% 100%;
+  display: grid;
+  place-items: center;
+}
+.palmLight .silk {
+  width: 100%;
+  filter: drop-shadow(0 0 2cqw #ffbd3d);
+}
+.palmLight:before {
+  content: "";
+  position: absolute;
+  inset: 70% -20% -20%;
+  background: radial-gradient(
+    ellipse,
+    #fffac5 0%,
+    #ffae27a3 20%,
+    transparent 62%
+  );
+}
+.palmLight b {
+  position: absolute;
+  font:
+    bold 10cqw Georgia,
+    serif;
+  color: #fffedf;
+  text-shadow:
+    0 2px #914303,
+    0 0 4px #f87500,
+    0 0 12px #35ffff;
+}
+[data-cue="multiple"] .palmLight .silk {
+  opacity: 0;
+}
+.festivalHost[data-cue] .palmLight:before {
+  inset: -50%;
+  background: radial-gradient(
+    ellipse,
+    #ffffec 0%,
+    #ffbc49b0 26%,
+    transparent 68%
+  );
+  animation: festivalFlare 0.6s alternate infinite ease-in-out;
+}
+@keyframes festivalFlare {
+  from {
+    scale: 0.72;
+    opacity: 0.7;
+  }
+  to {
+    scale: 1.14;
+    opacity: 1;
+  }
+}
+@media (max-width: 900px) {
+  .emberCanopy .festivalHost {
+    width: 63%;
+    left: -5%;
+    transform: none;
+    top: -3cqw;
+    bottom: auto;
+    mask-image: linear-gradient(to right, black 85%, transparent);
+  }
+  .emberCanopy:has(.festivalHost) .beacon {
+    visibility: hidden;
+  }
+  .inFestival .emberCanopy:has(.festivalHost) {
+    height: 32cqw;
+  }
+  .inFestival .emberCanopy .festivalHost {
+    width: 46%;
+    left: 1%;
+  }
+}
+
+.emberSky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  mix-blend-mode: screen;
+}
+.emberCanopy .emberSky {
+  z-index: 0;
+  opacity: 0.8;
+}
+/* The burner is anchored to the swaying balloon, just above its basket. */
+:is(.beacon, .palmLight) .s10 {
+  position: relative;
+}
+:is(.beacon, .palmLight) .s10::after {
+  content: "";
+  position: absolute;
+  left: 46%;
+  bottom: 17%;
+  width: 9%;
+  height: 16%;
+  background: radial-gradient(
+    ellipse at 50% 85%,
+    #fff 5%,
+    #fff79a 29%,
+    #ff8a06 47%,
+    transparent 72%
+  );
+  border-radius: 50% 50% 38% 38%;
+  transform-origin: bottom center;
+  box-shadow:
+    0 -2px 8px 2px #ffad33,
+    0 -6px 16px 2px #ff6d00a8;
+  animation: burnerJet 0.83s infinite alternate linear;
+}
+@keyframes burnerJet {
+  0%,
+  56%,
+  84% {
+    transform: scale(0.8, 0.72) skewX(5deg);
+    opacity: 0.8;
+  }
+  14%,
+  70% {
+    transform: scale(1.1, 1.24) skewX(-4deg);
+  }
+  42%,
+  100% {
+    transform: scale(0.94, 1.08) skewX(3deg);
+  }
+}
+main:has(.festivalHost[data-cue]) :is(.beacon, .palmLight) .s10::after {
+  animation-duration: 0.37s;
+  scale: 1.3;
+  box-shadow:
+    0 -4px 11px 6px #ffce38,
+    0 -10px 24px 5px #ff641c;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.beacon, .palmLight) .s10::after {
+    animation: none;
+  }
+}

@@ -1,3 +1,13 @@
+import {
+  emberBoard,
+  emberScene,
+  emberRules,
+  emberLabel,
+  emberRewards,
+  emberCover,
+  mountEmber,
+  pots,
+} from "./ember.js";
 import { relic, relics } from "./nova.js";
 import { catalog, tile } from "./catalog.js";
 import { symbols } from "./art.js";
@@ -178,7 +188,7 @@ let orbit;
 const storm = (g) => g.alias === "pixelbay/stormwake";
 const nova = (g) => g.alias === "pixelbay/nova-zeus";
 const waves = (g) => storm(g) || nova(g);
-const animated = (g) => waves(g) || cosmic(g);
+const animated = (g) => g.ember || waves(g) || cosmic(g);
 const sky = [
   [3, 5, 4, 7, 1],
   [1, 8, 2, 6, 4],
@@ -198,13 +208,15 @@ const harbour = [
 ];
 const cosmic = (g) => !g.alias && g.title === "Cosmic Drift";
 const cover = (i) =>
-  nova(all[i])
-    ? '<span class="cover novaCover"></span>'
-    : storm(all[i])
-      ? '<span class="cover harbour"></span>'
-      : all[i].alias
-        ? tile(all[i].tile)
-        : `<span class="cover tile${i}"></span>`;
+  all[i].ember
+    ? emberCover
+    : nova(all[i])
+      ? '<span class="cover novaCover"></span>'
+      : storm(all[i])
+        ? '<span class="cover harbour"></span>'
+        : all[i].alias
+          ? tile(all[i].tile)
+          : `<span class="cover tile${i}"></span>`;
 function lines(g) {
   if (g.keno) return "Keno · Pick 5";
   const format = g.ways
@@ -232,11 +244,12 @@ function cards() {
     });
   // Feature the animated demo without changing any game IDs.
   const ordered = matching
-    .filter((i) => nova(all[i]))
+    .filter((i) => all[i].ember)
+    .concat(matching.filter((i) => nova(all[i])))
     .concat(matching.filter((i) => storm(all[i])))
     .concat(
       matching.filter((i) => cosmic(all[i])),
-      matching.filter((i) => all[i].alias && !waves(all[i])),
+      matching.filter((i) => all[i].alias && !all[i].ember && !waves(all[i])),
       matching.filter((i) => !all[i].alias && !cosmic(all[i])),
     );
   $("#count").textContent = ordered.length;
@@ -342,6 +355,7 @@ function kenoBoard(round, readonly) {
   )}</div>${readonly ? "" : `<div class="pickTools"><b>${picks.size} / 5 selected</b>${button("quickPick", "Quick pick", "soft compact")}${button("clearPick", "Clear", "ghost compact")}</div>`}`;
 }
 function board(g, round, readonly = false, index = 0) {
+  if (g.ember) return emberBoard(round?.frames?.[index]);
   if (g.keno) return kenoBoard(round, readonly);
   const width = g.width || 5,
     height = g.height || 3;
@@ -390,6 +404,7 @@ async function gameSettings() {
  <label>Target RTP (%)<input type="number" required name="rtp" min="80" max="99" step=".01" value="${cfg.rtp / 100}"></label>
  ${g.keno ? "" : `<label>Scatter purchases<select name="purchases"><option value="on">Enabled · 10× stake</option><option value="off" ${cfg.purchases ? "" : "selected"}>Disabled</option></select></label>`}
  <small>80–99% · Applies to future plays for all players. Payouts scale against estimated game returns. Actual returns vary.${g.keno ? "" : " Natural scatter awards stay active."}</small>
+ ${g.ember ? "<p>Ember Skies uses this target for regular play and the entire 10× scatter purchase, including extra rows and spins. Line and credit awards scale after allowing for fixed jackpots. Preview spins use base values.</p>" : ""}
  <div class="row"><button class="primary">Save settings</button>${button("defaults", "Use defaults")}</div></form><section id="report">Loading activity…</section>`;
     const report = $("#report");
     const { changes, stats: t } = await api("gameReport", gameRef(i));
@@ -411,10 +426,10 @@ function stars(strip = []) {
 async function play() {
   const g = all[game];
   lastRound = null;
-  main.innerHTML = `<div class="row">${button("go:lobby", icon("arrow-left") + "Lobby", "ghost")}${nova(g) ? button("speed", "Turbo off", "soft compact", 'aria-pressed="false"') : ""}${animated(g) ? button("sound", "Sound off", "soft compact", 'hidden aria-pressed="false"') : ""}${button("rules", icon("circle-help") + "How to play", "soft")}</div>
- <div class="machine surface theme${game} ${nova(g) ? "cosmos nova" : storm(g) ? "cosmos storm" : cosmic(g) ? "cosmos drift" : ""}"><div class="machineArt">${cover(game)}</div>
+  main.innerHTML = `<div class="row">${button("go:lobby", icon("arrow-left") + "Lobby", "ghost")}${g.ember ? button("emberPreview", "Preview 30 spins", "soft compact") : ""}${nova(g) || g.ember ? button("speed", "Turbo off", "soft compact", 'aria-pressed="false"') : ""}${animated(g) ? button("sound", "Sound off", "soft compact", 'hidden aria-pressed="false"') : ""}${button("rules", icon("circle-help") + "How to play", "soft")}</div>
+ <div class="machine surface theme${game} ${g.ember ? "ember" : nova(g) ? "cosmos nova" : storm(g) ? "cosmos storm" : cosmic(g) ? "cosmos drift" : ""}"><div class="machineArt">${cover(game)}</div>
  <h1>${esc(g.title)}</h1><div class="eyebrow">${esc(g.provider || "PixelBay")} · ${lines(g)}</div>
- ${nova(g) ? `<div class="wave">Match 7 or more anywhere</div><aside id="charge"><div class="focusGem">${relic(3)}</div><strong>Lightning</strong><small>One symbol pays 3× each drop</small><div class="sigils">${"<i></i>".repeat(6)}</div><small>Collect 6 different wins for 4 free spins</small></aside>` : storm(g) ? '<div class="wave">Match 4+ · 3 waves unlock free spins</div>' : ""}<div id="board">${board(g)}</div>
+ ${g.ember ? emberScene : nova(g) ? `<div class="wave">Match 7 or more anywhere</div><aside id="charge"><div class="focusGem">${relic(3)}</div><strong>Lightning</strong><small>One symbol pays 3× each drop</small><div class="sigils">${"<i></i>".repeat(6)}</div><small>Collect 6 different wins for 4 free spins</small></aside>` : storm(g) ? '<div class="wave">Match 4+ · 3 waves unlock free spins</div>' : ""}<div id="board">${board(g)}</div>
  <div class="scatterBar">${g.keno ? "" : `<div><div id="stars">${stars()}</div><small>3+ stars · 10 free spins</small></div>${button("buy", "", "soft compact")}`}<small id="target"></small></div>
  <div id="result" role="status">${state.me.balance < stake ? "Add credits or select a lower stake." : g.keno ? "Select five numbers or use Quick pick." : "Choose your stake and spin."}</div>
  <div class="playTools"><div><small>Stake · CR</small><div class="stake">${iconBtn("minus", "minus", "Decrease stake", "soft square")}<strong id="stake">${money(stake)}</strong>${iconBtn("plus", "plus", "Increase stake", "soft square")}</div></div>
@@ -422,7 +437,10 @@ async function play() {
  <div><small>Balance · CR</small><strong id="gameBalance">${money(state.me.balance)}</strong></div></div>
  </div>`;
   updateStake();
-  if (animated(g)) {
+  if (g.ember) {
+    orbit = mountEmber($("#board"), money, () => stake);
+    $("[data-action=sound]").hidden = false;
+  } else if (animated(g)) {
     const host = $("#board");
     const controls = main.querySelectorAll(".machine button:not(:disabled)");
     controls.forEach((b) => (b.disabled = true));
@@ -443,6 +461,11 @@ async function play() {
   }
 }
 function updateStake() {
+  if (
+    all[game].ember &&
+    (!$(".emberPots .pot") || $("#stake").textContent !== money(stake))
+  )
+    pots(all[game], stake, money);
   $("#stake").textContent = money(stake);
   const cfg = setting(game);
   $("#target").textContent = "Target RTP " + cfg.rtp / 100 + "%";
@@ -460,6 +483,7 @@ function updateStake() {
       : icon("refresh-cw", 23) + (all[game].keno ? "Draw" : "Spin");
 }
 function engineRules(g) {
+  if (g.ember) return modal(esc(g.title), emberRules(g));
   if (nova(g))
     return modal(
       "Nova Zeus",
@@ -487,19 +511,26 @@ function engineRules(g) {
 function viewEngine(g, round, stakeValue, title) {
   const n = round.frames?.length || 1,
     frame = round.frames?.[frameIndex];
-  const notes = frame?.wins
+  const amounts = frame?.wins
     .map((w) => {
-      const label = nova(g)
-        ? relics[w.sym - 1] + " ×" + w.mp
-        : storm(g)
-          ? "Group ×" + w.mp
-          : w.jid
-            ? "Jackpot"
-            : w.bid
-              ? "Bonus"
-              : w.li
-                ? "Line " + w.li
-                : "Combination";
+      const label =
+        g.ember && w.fs
+          ? "Lantern Festival"
+          : g.ember && w.bid
+            ? frame.flight
+              ? "Balloon values"
+              : "Prize coin"
+            : nova(g)
+              ? relics[w.sym - 1] + " ×" + w.mp
+              : storm(g)
+                ? "Group ×" + w.mp
+                : w.jid
+                  ? "Jackpot"
+                  : w.bid
+                    ? "Bonus"
+                    : w.li
+                      ? "Line " + w.li
+                      : "Combination";
       return (
         label +
         (w.num ? " · " + w.num + " symbols" : "") +
@@ -510,12 +541,15 @@ function viewEngine(g, round, stakeValue, title) {
       );
     })
     .join("<br>");
+  const notes = [g.ember && frame?.spinTotal && emberRewards(frame), amounts]
+    .filter(Boolean)
+    .join("<br>");
   modal(
     esc(g.title),
-    `<p>${title} · ${esc(g.provider)}${waves(g) ? ` · ${frame.freeSpin ? "Free spin " + frame.freeSpin : "Opening spin"} · Wave ${frame.wave}` : ""}</p>
+    `<p>${title} · ${esc(g.provider)}${g.ember ? " · " + emberLabel(frame) : ""}${waves(g) ? ` · ${frame.freeSpin ? "Free spin " + frame.freeSpin : "Opening spin"} · Wave ${frame.wave}` : ""}</p>
  ${nova(g) ? `<p>Charged · ${relics[frame.charged - 1]}</p>` : ""}${board(g, round, true, frameIndex)}
  ${n > 1 ? `<div class="steps">${button("backFrame", "←", "soft square", 'aria-label="Previous step"')}<span>Step ${frameIndex + 1} of ${n} · ${money(frame.paid)} CR</span>${button("nextFrame", "→", "soft square", 'aria-label="Next step"')}</div>` : ""}
- <p>${g.keno ? (round.hits || 0) + " of 5 matched" : notes || "No winning combinations"}</p>
+ <p>${g.keno ? (round.hits || 0) + " of 5 matched" : notes || (g.ember ? "No payout on this step" : "No winning combinations")}</p>
  <div class="summary"><div><small>Stake</small><b>${money(stakeValue)}</b></div><div><small>Total payout</small><b>${money(round.paid)}</b></div><div><small>Net</small>${delta(round.paid - stakeValue)}</div></div>`,
   );
   if (n > 1) {
@@ -534,7 +568,9 @@ function rules() {
  ${
    all[game].keno
      ? ""
-     : `<p>Each star on the separate strip has a 10% chance to light. Three or more (0.856% of paid spins) add 10 rounds at your stake. Each includes the game’s own features. No additional stars are drawn in these rounds.</p>
+     : all[game].ember
+       ? `<p>Three or more stars (0.856% of regular spins) award 10 free spins. ${cfg.purchases ? "Buy the same bonus for 10× your stake." : "Purchases are off."} Each feature keeps its own rows and jackpot points. Bonus spins cannot trigger more stars or lanterns.</p>`
+       : `<p>Each star on the separate strip has a 10% chance to light. Three or more (0.856% of paid spins) add 10 rounds at your stake. Each includes the game’s own features. No additional stars are drawn in these rounds.</p>
  <p>Regular awards use 91.44% of the bonus pay scale to fund the stars. ${cfg.purchases ? "Buy the same 10 rounds for 10× your stake, without a regular spin." : "Purchases are off."}</p>`
  }`,
   );
@@ -583,11 +619,24 @@ async function spin(buy = false) {
     lastRound = { g, round: result, stakeValue: cost };
     if (!g.keno) $("#stars").innerHTML = stars(result.scatter);
     const label = $("#result");
-    const rounds = splitRounds(result);
+    // The saved round has a result per scatter spin for History. Play all
+    // frames together so row growth and the jackpot meters carry forward.
+    const series = Boolean(
+      g.ember && result.bonus?.[0]?.frames?.[0]?.spinTotal,
+    );
+    const rounds = series
+      ? [
+          ...(buy ? [] : [{ ...result, paid: result.basePaid }]),
+          {
+            frames: result.bonus.map((b) => b.frames[0]),
+            paid: result.paid - result.basePaid,
+          },
+        ]
+      : splitRounds(result);
     let subtotal = 0,
       skip = false;
     const buyButton = $("[data-action=buy]");
-    if (result.bonus) {
+    if (result.bonus || (g.ember && result.frames?.length > 1)) {
       buyButton.hidden = true;
       const skipBtn = document.createElement("button");
       skipBtn.className = "soft compact";
@@ -602,7 +651,9 @@ async function spin(buy = false) {
     for (const [i, round] of rounds.entries()) {
       const free = i + (buy ? 1 : 0);
       const prefix = free
-        ? `Scatter · ${free}/10 · `
+        ? series
+          ? "Scatter · "
+          : `Scatter · ${free}/10 · `
         : result.bonus
           ? "Scatter won · 10 free spins · "
           : "";
@@ -613,7 +664,13 @@ async function spin(buy = false) {
       if (!skip || i === rounds.length - 1) {
         if (orbit) {
           try {
-            await orbit.animate(round, show, skip ? 100 : free ? 3 : 1);
+            if (g.ember && free === 1 && result.bonus && !skip) orbit.scatter();
+            await orbit.animate(
+              round,
+              show,
+              skip ? 100 : free && !series ? 3 : 1,
+              () => skip,
+            );
           } catch (e) {
             console.warn("Using static reels", e);
             orbit.destroy();
@@ -627,7 +684,7 @@ async function spin(buy = false) {
             g,
             round,
             false,
-            waves(g) ? round.frames.length - 1 : 0,
+            waves(g) || g.ember ? round.frames.length - 1 : 0,
           );
           if (waves(g))
             $(".wave").textContent = "Review waves in Round details";
@@ -644,8 +701,18 @@ async function spin(buy = false) {
       r.balance,
     );
     const steps = r.round.frames?.length || 1;
+    const topTier = g.ember
+      ? Math.max(
+          ...rounds.flatMap((x) =>
+            x.frames.map(
+              (f) =>
+                f.flight?.tier || Math.max(0, ...f.wins.map((w) => w.jid || 0)),
+            ),
+          ),
+        )
+      : 0;
     $("#result").innerHTML =
-      `${result.bonus ? (buy ? "Bought" : "Won") + " 10 spins · " : g.keno ? (r.round.hits || 0) + (r.round.hits === 1 ? " match · " : " matches · ") : steps > 1 ? steps + " steps · " : ""}Paid ${money(r.round.paid)} CR · Net ${delta(r.round.paid - cost)} CR${button("showRound", "Round details", "link compact")}`;
+      `${topTier ? ["", "Mini", "Minor", "Major", "Grand"][topTier] + " jackpot · " : ""}${result.bonus ? (buy ? "Bought" : "Won") + " 10 spins" + (series && result.bonus.length > 10 ? " + " + (result.bonus.length - 10) + " extra" : "") + " · " : g.keno ? (r.round.hits || 0) + (r.round.hits === 1 ? " match · " : " matches · ") : steps > 1 ? steps + " steps · " : ""}Paid ${money(r.round.paid)} CR · Net ${delta(r.round.paid - cost)} CR${button("showRound", "Round details", "link compact")}`;
   } catch (e) {
     $("#result").textContent = e.message;
     setTimeout(() => sync().catch(() => {}), 0);
@@ -1005,7 +1072,11 @@ async function go(key, keep = false) {
   }
   page = key;
   await render();
-  if (!keep) window.scrollTo(0, 0);
+  if (!keep) {
+    if (page === "play" && all[game].ember)
+      main.scrollIntoView({ block: "start" });
+    else window.scrollTo(0, 0);
+  }
 }
 async function reload() {
   state = await api("state");
@@ -1112,7 +1183,7 @@ async function click(action) {
     case "buy":
       return modal(
         "Buy scatter?",
-        `<p>${esc(all[game].title)} · 10 bonus spins at ${money(stake)} CR each. No extra spin charge. Payouts can be zero.</p><h3>Cost · ${money(stake * 10)} CR</h3><p>Balance · ${money(state.me.balance)} CR</p>${state.me.balance >= 10 * stake ? button("confirmBuy", "Confirm purchase", "primary") : "Insufficient credits."} ${button("close", "Cancel")}`,
+        `<p>${esc(all[game].title)} · 10 bonus spins at ${money(stake)} CR each. No extra spin charge. Payouts can be zero.${all[game].ember ? "</p><p>Start on four rows with 30 lines. Mystery boxes can add rows or +1, +2 or +3 free spins. Collect three points in the same jackpot meter to win." : ""}</p><h3>Cost · ${money(stake * 10)} CR</h3><p>Balance · ${money(state.me.balance)} CR</p>${state.me.balance >= 10 * stake ? button("confirmBuy", "Confirm purchase", "primary") : "Insufficient credits."} ${button("close", "Cancel")}`,
       );
     case "confirmBuy":
       dialog.close();
@@ -1145,7 +1216,7 @@ async function click(action) {
         picks.size === 5 ? "Ready to draw." : "Select five numbers.";
       return;
     case "speed": {
-      const on = $(".nova").classList.toggle("turbo");
+      const on = $(".machine").classList.toggle("turbo");
       const speed = $("[data-action=speed]");
       speed.setAttribute("aria-pressed", String(on));
       speed.textContent = on ? "Turbo on" : "Turbo off";
@@ -1178,6 +1249,28 @@ async function click(action) {
             ? "Select five numbers."
             : "Ready to spin.";
       return updateStake();
+    case "emberPreview": {
+      const panel = $(".machine.ember");
+      if (!panel || !orbit) return;
+      const controls = main.querySelectorAll("button:not(:disabled)");
+      controls.forEach((b) => (b.disabled = true));
+      panel.classList.add("previewing");
+      try {
+        const { round } = await api("emberPreview", { amount: stake });
+        await orbit.animate(
+          round,
+          (paid) =>
+            ($("#result").textContent =
+              "Preview · " + money(paid) + " CR example"),
+          1.25,
+        );
+        $("#result").textContent = "Preview complete · Balance unchanged";
+      } finally {
+        controls.forEach((b) => (b.disabled = false));
+        panel.classList.remove("previewing");
+      }
+      return;
+    }
     case "spin":
       return spin();
     case "rules":

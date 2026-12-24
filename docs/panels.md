@@ -18,11 +18,11 @@ A play uses the chosen total stake with the engine’s default lines or ways. Ea
 
 ## Scatter and game controls
 
-Local slots have five independent stars, each with a 1 in 10 chance of lighting on a regular spin. At least three stars award 10 more rounds at the chosen stake. **Buy scatter** costs exactly 10 stakes, so a 100 CR stake costs 1,000 CR to buy. A purchase skips the base spin. Both kinds of bonus include each title’s normal features without drawing new stars. Skipping the animation leaves the single ledger posting unchanged. Open **History** and choose a round to inspect each spin. Keno and external demos have no scatter strip.
+Local slots have five independent stars, each with a 1 in 10 chance of lighting on a regular spin. At least three stars award 10 more rounds at the chosen stake. **Buy scatter** costs exactly 10 stakes, so a 100 CR stake costs 1,000 CR to buy. A purchase skips the base spin. No new stars are drawn during bonus rounds. Ember Skies runs one continuous feature as described below. Skipping the animation leaves the single ledger posting unchanged. Open **History** and choose a round to inspect each spin. Keno and external demos have no scatter strip.
 
 In **Admin → Games**, search for a local title, set its target from 80% to 99% (default 95%), and save. Disabling purchases leaves natural awards enabled. Changes apply to subsequent plays for everyone. The report shows lifetime payouts divided by lifetime wagers across all settings, plus recent configuration changes.
 
-The panel scales base paytable awards by target divided by reference RTP. The six cabinets use exact line expectations. Nova Zeus and Stormwake use simulations of two million plays each. Registered games use the closest published default profile with the jackpot adjustment, falling back to 95% if unavailable. With 856 triggering combinations in 100,000, the 10 extra rounds account for 8.56% of expected return. Regular slot awards therefore use 91.44% of the bonus scale. Keno uses the full scale. These are demo estimates subject to rounding, profile accuracy, volatility and jackpot assumptions.
+The panel scales base paytable awards by target divided by reference RTP. The six cabinets use exact line expectations. Nova Zeus and Stormwake use simulations of two million plays each. Registered games use the closest published default profile with the jackpot adjustment, falling back to 95% if unavailable. With 856 triggering combinations in 100,000, the 10 extra rounds account for 8.56% of expected return. This leaves 91.44% of the target return for the regular spin and its native features. Keno uses the full scale. These are demo estimates subject to rounding, profile accuracy, volatility and jackpot assumptions.
 
 ## Data and limits
 
@@ -69,3 +69,18 @@ Win with six distinct types during the paid spin for four automatic free spins w
 ### Animated scenes
 
 Stormwake’s ship, wind and lighthouse react to the round. A third winning wave brings in the fleet for all three free spins. Cosmic Drift’s astronaut fires its thrusters while the reels spin, then celebrates winning lines traced from the saved coordinates. Both scenes run locally, follow the device’s reduced motion preference and stop when you leave the game. The visuals use the existing server results and never submit additional plays.
+
+## Ember Skies
+
+Select **Ember Skies** and **Preview 30 spins** for an uncharged example with base awards. It creates no wallet entry. Turbo shortens playback. Use **How to play** to inspect the paytable and paths.
+
+- The regular game uses five reels, three rows and 20 lines. Symbols can stack vertically. Wild balloons fill a complete middle reel.
+- Buy scatter for 10× stake or light at least three stars to start 10 free spins. Three or more lanterns in the base game start a separate 30-spin festival. Both start on four rows with 30 lines. A purchased feature has no paid opening spin.
+- Each free spin has a 50% chance to add a stack of three mystery boxes. Each box draws a credit (46%), Mini (20%), Minor (11%), Major (6%), Grand (2%), +1 row (8%), +1 spin (4%), +2 spins (2%) or +3 spins (1%).
+- Extra rows apply from the next spin onward. Five rows have 45 lines and six have 60. Each feature can add up to ten extra spins. An unusable row or spin award converts to a credit, including a row on the last spin unless an earlier box has already extended the feature.
+- Jackpot points fill the three squares in each tier. Every third matching point pays that jackpot and resets its meter. Mini pays 2×, Minor 5×, Major 20× and Grand 200× stake. Unfinished sets expire when the feature ends.
+- Settlement happens once before playback. Skipping never changes the payout. Admin → Games → Ember Skies controls the long-run target for regular play and the 10× purchase. The engine models extra spins, row growth and the three-point meters, then scales credit and line awards after reserving the expected fixed jackpots. Free spins never incur an extra debit.
+
+The festival host holds a balloon beside the cabinet, or in the canopy on narrow screens. She lifts it for the lantern festival and the separate scatter bonus. Completing a jackpot launches red and gold fireworks. Other spins paying at least twice the stake show their return above her hand with blue fireworks. The displayed multiple is the frame payout divided by the original spin stake, rounded to two decimals. It has no effect on settlement. During regular play the balloon burners flicker and distant fireworks rise over the valley. The bonus and jackpot gestures share a clock with the brighter flames and volleys of fireworks. On phones the show moves into the canopy. Reduced motion keeps the host and sky still.
+
+See `panels/engine/ember.go` for the probability model and `panels/web/ember.js` for playback. The alias remains `pixelbay/ember-skies` so old rounds can still be inspected.

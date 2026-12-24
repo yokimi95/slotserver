@@ -19,6 +19,7 @@ import (
 	"net/mail"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"time"
 
@@ -93,7 +94,7 @@ func Serve(ctx context.Context, dir string, port int) error {
 func (s *server) handler(port int) http.Handler {
 	web, _ := fs.Sub(assets, "web")
 	files := http.FileServerFS(web)
-	catalog := append(engine.Catalog(), engine.StormListing(), engine.NovaListing())
+	catalog := append(engine.Catalog(), engine.StormListing(), engine.NovaListing(), engine.EmberListing())
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		h := w.Header()
 		h.Set("X-Content-Type-Options", "nosniff")
@@ -246,7 +247,12 @@ func (s *server) call(w http.ResponseWriter, r *http.Request, in input) (data, e
 		if uid == 0 {
 			return nil, problem{401, "Please sign in again."}
 		}
-		if admin && in.Action == "gameReport" {
+		if !admin && in.Action == "emberPreview" {
+			if !slices.Contains(stakes, in.Amount) {
+				return nil, invalid("Choose a valid stake.")
+			}
+			result["round"] = engine.EmberPreview(in.Amount)
+		} else if admin && in.Action == "gameReport" {
 			result, err = gameReport(tx, in)
 		} else if in.Action == "history" {
 			result, err = history(tx, uid, admin, in)

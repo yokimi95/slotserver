@@ -11,14 +11,14 @@ import (
 	"github.com/slotopol/server/panels/engine"
 )
 
-const bonusCount = 10
+const bonusCount = engine.ScatterSpins
 
 func gameKey(in input) (any, bool, error) {
 	if in.Alias == "" {
 		if in.Game >= 0 && in.Game < len(games) {
 			return in.Game, false, nil
 		}
-	} else if in.Alias == engine.NovaAlias || in.Alias == engine.StormAlias {
+	} else if in.Alias == engine.EmberAlias || in.Alias == engine.NovaAlias || in.Alias == engine.StormAlias {
 		return in.Alias, false, nil
 	} else if info := game.InfoMap[in.Alias]; info != nil && game.GameFactory[in.Alias] != nil {
 		return in.Alias, info.GT == game.GTkeno, nil
@@ -124,7 +124,14 @@ func settle(tx *sql.Tx, in input, key any) (r settlement, err error) {
 		}
 		r.BasePaid, r.Paid = paid, paid
 	}
-	if trigger {
+	if trigger && in.Alias == engine.EmberAlias {
+		// Settle the whole feature once, preserving the per-spin history format.
+		series := engine.EmberScatter(in.Amount, target)
+		for i, f := range series.Frames {
+			r.Bonus = append(r.Bonus, &engine.Round{Frames: series.Frames[i : i+1], Paid: f.Paid})
+		}
+		r.Paid += series.Paid
+	} else if trigger {
 		for range bonusCount {
 			b, paid, e := playAt(in, target)
 			if e != nil {

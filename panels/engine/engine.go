@@ -16,18 +16,19 @@ import (
 )
 
 type Listing struct {
-	Alias    string `json:"alias"`
-	Title    string `json:"title"`
-	Provider string `json:"provider"`
-	Width    int    `json:"width"`
-	Height   int    `json:"height"`
-	Lines    int    `json:"lines"`
-	Ways     int    `json:"ways"`
-	Symbols  int    `json:"symbols"`
-	Keno     bool   `json:"keno,omitempty"`
-	Cascade  bool   `json:"cascade,omitempty"`
-	Free     bool   `json:"free,omitempty"`
-	Jackpot  bool   `json:"jackpot,omitempty"`
+	Ember    *EmberRules `json:"ember,omitempty"`
+	Alias    string      `json:"alias"`
+	Title    string      `json:"title"`
+	Provider string      `json:"provider"`
+	Width    int         `json:"width"`
+	Height   int         `json:"height"`
+	Lines    int         `json:"lines"`
+	Ways     int         `json:"ways"`
+	Symbols  int         `json:"symbols"`
+	Keno     bool        `json:"keno,omitempty"`
+	Cascade  bool        `json:"cascade,omitempty"`
+	Free     bool        `json:"free,omitempty"`
+	Jackpot  bool        `json:"jackpot,omitempty"`
 }
 
 func Catalog() []Listing {
@@ -50,6 +51,9 @@ func Catalog() []Listing {
 }
 
 type Frame struct {
+	SpinTotal int       `json:"spinTotal,omitempty"`
+	Meters    *Meters   `json:"meters,omitempty"`
+	Flight    *Flight   `json:"flight,omitempty"`
 	Charged   int       `json:"charged,omitempty"`
 	Collected int       `json:"collected,omitempty"`
 	Wave      int       `json:"wave,omitempty"`
@@ -73,6 +77,9 @@ var ErrPicks = errors.New("Select five different numbers from 1 to 80.")
 const demoFund = 1_000_000
 
 func Play(alias string, stake int64, picks []int) (Round, error) {
+	if alias == EmberAlias && stake > 0 {
+		return emberRound(stake, rand.IntN), nil
+	}
 	if alias == NovaAlias && stake > 0 {
 		return novaRound(stake, rand.IntN), nil
 	}
@@ -203,6 +210,9 @@ func PlayTarget(alias string, stake int64, picks []int, target float64) (r Round
 	}
 	var reference float64
 	switch alias {
+	case EmberAlias:
+		target -= 100 * emberFixed
+		reference = 100 * emberVariable
 	case NovaAlias:
 		reference = 93.385515
 	case StormAlias:
@@ -218,10 +228,13 @@ func PlayTarget(alias string, stake int64, picks []int, target float64) (r Round
 			reference = slot.InitRTP
 		}
 	}
-	factor := target / reference
+	return scaleAwards(r, target/reference, alias == EmberAlias), nil
+}
+
+func scaleAwards(r Round, factor float64, fixedJackpots bool) Round {
 	if len(r.Frames) == 0 {
 		r.Paid = int64(math.Round(float64(r.Paid) * factor))
-		return r, nil
+		return r
 	}
 	var total float64
 	r.Paid = 0
@@ -230,12 +243,14 @@ func PlayTarget(alias string, stake int64, picks []int, target float64) (r Round
 		for j := range f.Wins {
 			w := &f.Wins[j]
 			w.Pay *= factor
-			w.JR *= factor
+			if !fixedJackpots {
+				w.JR *= factor
+			}
 		}
 		total += f.Wins.Gain() + f.Wins.Jackpot()
 		paid := int64(math.Round(total * 100))
 		f.Paid = paid - r.Paid
 		r.Paid = paid
 	}
-	return r, nil
+	return r
 }
